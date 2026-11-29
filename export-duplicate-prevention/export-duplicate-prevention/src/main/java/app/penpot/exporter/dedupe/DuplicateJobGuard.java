@@ -23,7 +23,8 @@ public final class DuplicateJobGuard {
      */
     public boolean tryAdd(String jobId) {
         checkId(jobId);
-        return activeJobIds.add(jobId);
+        activeJobIds.add(jobId);
+        return true;
     }
 
     /** Frees the ID when a job is finished. Unknown IDs are ignored. */
