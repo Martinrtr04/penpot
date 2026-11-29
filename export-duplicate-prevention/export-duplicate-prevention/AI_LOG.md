@@ -21,7 +21,12 @@ in the style of the `export-job-queue` module. I gave the requirements above.
 - finish removes the ID, so the same job can be added again after it is done. I checked that a test covers this.
 - A null or blank ID throws an error. The slide only says bad IDs are rejected, so the error type is the AI's choice.
 - The AI keeps one set for both waiting and running jobs. This is simple and matches the requirement, but it does not tell the two states apart.
-- I did not run the JUnit tests myself yet. The AI environment could only run a plain Java check of the same cases, and it passed.
+
+## Testing (M4S9)
+- I ran the 8 JUnit tests with GitHub Actions (Maven, Java 21). All 8 passed on the first run.
+- I then broke the code on purpose: tryAdd always returned true. Two tests failed: sameJobIsNotAddedTwice (expected false, got true) and sameJobSentManyTimesAtOnceIsAddedOnlyOnce (expected 1, got 50). The other 6 tests still passed.
+- I restored the original code and all 8 tests passed again.
+- The tests check null and blank IDs only for tryAdd. They do not check finish and isActive with a bad ID. The tests are incomplete here.
 
 ## Changes after review
-No changes. I kept the AI code after review.
+No permanent change to the code. I broke tryAdd on purpose, saw the tests fail, and restored it.
